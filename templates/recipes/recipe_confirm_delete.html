@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-lg border-0 p-5 text-center bg-white">
+                <h2 class="fw-bold text-danger mb-4">Taomni o'chirishni tasdiqlaysizmi?</h2>
+                <p class="text-muted fs-5">Siz rostdan ham <strong>"{{ recipe.title }}"</strong> retseptini butunlay o'chirib tashlamoqchimisiz? Bu amalni ortga qaytarib bo'lmaydi.</p>
+                <hr class="my-4">
+                <form method="POST">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-danger btn-lg px-5 me-2">Ha, O'chirilsin</button>
+                    <a href="{% url 'recipe_detail' recipe.id %}" class="btn btn-secondary btn-lg px-5">Bekor qilish</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

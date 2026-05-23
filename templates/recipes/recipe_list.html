@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+
+{% block title %}Taomlar Ro'yxati - Recipe Book{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="text-secondary fw-bold">🍲 Barcha taomlar retseptlari</h2>
+
+    {% if user.is_authenticated and user.role == 'admin' %}
+        <a href="/recipes/add/" class="btn btn-success">+ Add Recipe</a>
+    {% endif %}
+</div>
+
+<div class="card p-3 mb-4 shadow-sm bg-white">
+    <form method="GET" class="row g-3">
+        <div class="col-md-6">
+            <input type="text" name="search" class="form-control" placeholder="Taom nomi yoki tavsifidan qidirish..." value="{{ search_query }}">
+        </div>
+        <div class="col-md-4">
+            <select name="sort" class="form-select">
+                <option value="">Saralash (Standart)</option>
+                <option value="new" {% if sort_by == 'new' %}selected{% endif %}>Yangilari oldin</option>
+                <option value="popular" {% if sort_by == 'popular' %}selected{% endif %}>Ommaboplari (Ko'p Like)</option>
+            </select>
+        </div>
+        <div class="col-md-2">
+            <button type="submit" class="btn btn-primary w-100">Izlash</button>
+        </div>
+    </form>
+</div>
+
+<div class="row">
+    {% if recipes %}
+        {% for recipe in recipes %}
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 shadow-sm">
+                    {% if recipe.image %}
+                        <img src="{{ recipe.image.url }}" class="card-img-top" alt="{{ recipe.title }}" style="height: 220px; object-fit: cover;">
+                    {% endif %}
+                    <div class="card-body">
+                        <h5 class="card-title fw-bold text-dark">{{ recipe.title }}</h5>
+                        <p class="card-text text-muted">{{ recipe.description|truncatewords:20 }}</p>
+                    </div>
+                    <div class="card-footer bg-white border-top-0 pb-3">
+                        <a href="/recipes/{{ recipe.id }}/" class="btn btn-outline-success w-100">View more</a>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    {% else %}
+        <div class="col-12">
+            <p class="alert alert-warning text-center">Hech qanday taom topilmadi.</p>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

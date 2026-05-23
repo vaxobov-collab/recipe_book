@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block title %}Bosh sahifa - Recipe Book{% endblock %}
+
+{% block content %}
+<div class="p-5 mb-4 bg-light rounded-3 text-center shadow-sm">
+    <div class="container-fluid py-5">
+        <h1 class="display-5 fw-bold text-success">Mazali Retseptlar Dunyosiga Xush Kelibsiz!</h1>
+        <p class="col-md-8 fs-4 mx-auto text-muted">
+            Bu yerda siz eng sara taomlar retseptini topishingiz, ularga baho berishingiz va o'z fikrlaringizni qoldirishingiz mumkin.
+        </p>
+        <a href="/recipes/" class="btn btn-success btn-lg px-4 mt-3">View Recipes (Barcha taomlar)</a>
+    </div>
+</div>
+
+<div class="row mt-5">
+    <h3 class="mb-4 text-secondary">🆕 Oxirgi qo'shilgan taomlar</h3>
+
+    {% if latest_recipes %}
+        {% for recipe in latest_recipes %}
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 shadow-sm">
+                    {% if recipe.image %}
+                        <img src="{{ recipe.image.url }}" class="card-img-top" alt="{{ recipe.title }}" style="height: 200px; object-fit: cover;">
+                    {% endif %}
+                    <div class="card-body">
+                        <h5 class="card-title fw-bold">{{ recipe.title }}</h5>
+                        <p class="card-text text-muted">{{ recipe.description|truncatewords:15 }}</p>
+                        <a href="/recipes/{{ recipe.id }}/" class="btn btn-outline-success btn-sm">View more</a>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    {% else %}
+        <div class="col-12">
+            <p class="alert alert-info text-center">Hozircha taomlar qo'shilmagan. Admin sahifasidan taom qo'shish kutilmoqda.</p>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}
